@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B4F3A" />
+  <meta
+    name="description"
+    content="دليل السياحة في المملكة — تطبيق ويب تفاعلي لاستكشاف أبرز المعالم السياحية في مناطق المملكة العربية السعودية ونصائح السفر."
+  />
+  <title>دليل السياحة في المملكة | منصة سياحية تفاعلية</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="mode-phone">
+  <!-- خلفية جمالية للعرض على الشاشات الكبيرة -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- شريط التحكم السريع لوضع العرض على سطح المكتب -->
+  <header class="desktop-toolbar" aria-label="أدوات العرض">
+    <div class="desktop-brand">
+      <span class="brand-dot"></span>
+      <span>مشروع تطبيق <strong>دليل السياحة في المملكة</strong></span>
+    </div>
+    <div class="desktop-actions">
+      <button type="button" id="toggleViewModeBtn" class="toolbar-btn">
+        <span id="viewModeIcon">🖥️</span>
+        <span id="viewModeLabel">عرض ملء الشاشة</span>
+      </button>
+      <button type="button" id="openArchitectureBtn" class="toolbar-btn toolbar-btn--accent">
+        <span>🧩</span>
+        <span>هيكلة الشاشات</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- الغلاف الرئيس للتطبيق (تصميم الجوال التفاعلي) -->
+  <div class="app-stage">
+    <main class="phone-shell" id="appShell" aria-label="تطبيق دليل السياحة في المملكة">
+      <!-- شريط الحالة العلوي لمحاكاة التطبيق -->
+      <div class="app-topbar">
+        <div class="topbar-title-wrap">
+          <div class="app-emblem" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 3L27 9V17C27 23.6 22.3 28.4 16 30C9.7 28.4 5 23.6 5 17V9L16 3Z" fill="#C89B54" fill-opacity="0.22" stroke="#C89B54" stroke-width="1.8"/>
+              <path d="M16 8V22M16 11C13 11 10.5 13 9.5 15.5M16 11C19 11 21.5 13 22.5 15.5M12 22H20" stroke="#FAF7F2" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="app-title">دليل السياحة في المملكة</h1>
+            <p class="app-subtitle" id="activeScreenBadge">الشاشة الرئيسة (Screen1)</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="trip-pill"
+          id="headerTripBtn"
+          title="خطتي السياحية"
+          aria-label="الانتقال إلى خطتي السياحية"
+        >
+          <span>★</span>
+          <span>خطتي</span>
+          <span class="trip-count" id="tripCountBadge">0</span>
+        </button>
+      </div>
+
+      <!-- حاوية الشاشات المترابطة -->
+      <div class="screens-viewport" id="screensViewport">
+        <!-- ================= الشاشة 1: الشاشة الرئيسة (Screen1) ================= -->
+        <section
+          id="screen-home"
+          class="app-screen is-active"
+          aria-labelledby="homeHeroTitle"
+        >
+          <!-- بطاقة الترحيب -->
+          <div class="hero-card">
+            <div class="hero-pattern" aria-hidden="true"></div>
+            <span class="hero-kicker">🇸🇦 استكشف وجهات المملكة</span>
+            <h2 id="homeHeroTitle" class="hero-title">رحلتك تبدأ من هنا</h2>
+            <p class="hero-desc">
+              منصة تفاعلية تعرّفك بأبرز المعالم السياحية والتاريخية والطبيعية في مناطق السعودية مع نصائح سفر عملية.
+            </p>
+          </div>
+
+          <!-- أداة منتقي القائمة (ListPicker) كما في هيكلة التطبيق -->
+          <div class="picker-card">
+            <div class="picker-card-header">
+              <div>
+                <span class="component-chip">ListPicker • منتقي القائمة</span>
+                <h3 class="section-heading">اختر مدينة أو معلماً سياحياً</h3>
+              </div>
+            </div>
+            <button type="button" id="openListPickerBtn" class="list-picker-trigger">
+              <span class="picker-trigger-main">
+                <span class="picker-icon">📍</span>
+                <span id="pickerSelectedLabel">اضغط لفتح قائمة المدن والمعالم...</span>
+              </span>
+              <span class="picker-chevron">▾</span>
+            </button>
+            <p class="picker-helper">
+              عند اختيار أي معلم، يتم تحديث المتغير العام وتوجيهك مباشرة لشاشة التفاصيل المستقلة.
+            </p>
+          </div>
+
+          <!-- زر الانتقال المباشر إلى شاشة المعلومات والنصائح -->
+          <button type="button" id="goToTipsBtn" class="tips-cta-btn">
+            <span class="tips-cta-icon">🧭</span>
+            <span class="tips-cta-text">
+              <strong>شاشة المعلومات ونصائح السفر</strong>
+              <small>الطقس، المواصلات، الآداب المحلية، وأرقام الطوارئ</small>
+            </span>
+            <span class="tips-cta-arrow">←</span>
+          </button>
+
+          <!-- تصفية سريعة للمعالم -->
+          <div class="landmarks-section">
+            <div class="section-row">
+              <h3 class="section-heading">أبرز المعالم السياحية</h3>
+              <span class="results-count" id="landmarksCountLabel">6 وجهات</span>
+            </div>
+
+            <div class="filter-chips" id="categoryFilters" role="tablist" aria-label="تصفية حسب الفئة">
+              <button type="button" class="filter-chip is-active" data-filter="all">الكل</button>
+              <button type="button" class="filter-chip" data-filter="heritage">تاريخي وتراثي</button>
+              <button type="button" class="filter-chip" data-filter="nature">طبيعة ومغامرة</button>
+              <button type="button" class="filter-chip" data-filter="culture">ثقافة وفنون</button>
+              <button type="button" class="filter-chip" data-filter="coastal">ساحلي وجزر</button>
+            </div>
+
+            <div class="landmarks-grid" id="landmarksGrid">
+              <!-- يتم ملؤها عبر app.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= الشاشة 2: شاشة عرض المعلم المستقلة ================= -->
+        <section
+          id="screen-detail"
+          class="app-screen"
+          aria-labelledby="detailTitle"
+          hidden
+        >
+          <div class="detail-nav">
+            <button type="button" id="backToHomeBtn" class="back-btn">
+              <span>→</span>
+              <span>الشاشة الرئيسة</span>
+            </button>
+            <button type="button" id="detailFavoriteBtn" class="fav-btn" aria-pressed="false">
+              <span id="detailFavIcon">☆</span>
+              <span id="detailFavText">أضف لخطتي</span>
+            </button>
+          </div>
+
+          <article class="detail-article">
+            <div class="detail-hero-media">
+              <img id="detailImage" src="" alt="" />
+              <div class="detail-badges">
+                <span class="badge badge--gold" id="detailRegionBadge"></span>
+                <span class="badge badge--dark" id="detailCategoryBadge"></span>
+              </div>
+            </div>
+
+            <div class="detail-body">
+              <h2 id="detailTitle" class="detail-title"></h2>
+
+              <div class="detail-meta-strip">
+                <div class="meta-box">
+                  <span class="meta-label">المدينة</span>
+                  <strong id="detailCity"></strong>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">أفضل وقت</span>
+                  <strong id="detailBestTime"></strong>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">المدة المقترحة</span>
+                  <strong id="detailDuration"></strong>
+                </div>
+              </div>
+
+              <div class="detail-block">
+                <h3>الوصف التعريفي</h3>
+                <p id="detailDescription" class="detail-desc"></p>
+              </div>
+
+              <div class="detail-block">
+                <h3>أبرز التجارب والأنشطة</h3>
+                <ul id="detailHighlights" class="highlights-list"></ul>
+              </div>
+
+              <div class="tip-callout">
+                <div class="tip-callout-head">💡 نصيحة الزائر</div>
+                <p id="detailTip"></p>
+              </div>
+
+              <div class="detail-footer-actions">
+                <button type="button" id="detailChangePickerBtn" class="btn-secondary">
+                  📍 اختر معلماً آخر (ListPicker)
+                </button>
+                <button type="button" id="detailGoTipsBtn" class="btn-outline">
+                  🧭 نصائح السفر
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================= الشاشة 3: شاشة المعلومات والنصائح ================= -->
+        <section
+          id="screen-tips"
+          class="app-screen"
+          aria-labelledby="tipsScreenTitle"
+          hidden
+        >
+          <div class="detail-nav">
+            <button type="button" id="tipsBackHomeBtn" class="back-btn">
+              <span>→</span>
+              <span>الشاشة الرئيسة</span>
+            </button>
+            <span class="screen-tag">معلومات تهم السائح</span>
+          </div>
+
+          <div class="tips-header-card">
+            <h2 id="tipsScreenTitle">المعلومات ونصائح السفر</h2>
+            <p>كل ما تحتاجه لتخطيط رحلة مريحة وممتعة في مختلف مناطق المملكة العربية السعودية.</p>
+          </div>
+
+          <div class="subtabs" role="tablist" aria-label="أقسام المعلومات">
+            <button type="button" class="subtab is-active" data-subtab="guides">نصائح السفر</button>
+            <button type="button" class="subtab" data-subtab="contacts">أرقام وخدمات</button>
+            <button type="button" class="subtab" data-subtab="myplan">خطتي (<span id="subtabPlanCount">0</span>)</button>
+          </div>
+
+          <div id="subtab-guides" class="subtab-panel is-active">
+            <div id="tipsAccordionList" class="tips-list"></div>
+          </div>
+
+          <div id="subtab-contacts" class="subtab-panel" hidden>
+            <div id="essentialsGrid" class="essentials-grid"></div>
+          </div>
+
+          <div id="subtab-myplan" class="subtab-panel" hidden>
+            <div id="savedPlanContainer"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- شريط التنقل السفلي الثابت -->
+      <nav class="bottom-nav" aria-label="التنقل الرئيس">
+        <button type="button" class="nav-item is-active" data-nav="home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">الرئيسة</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="picker">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">منتقي المعالم</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="tips">
+          <span class="nav-icon">🧭</span>
+          <span class="nav-label">النصائح</span>
+        </button>
+      </nav>
+
+      <!-- نافذة منتقي القائمة (ListPicker Modal) -->
+      <div class="modal-backdrop" id="listPickerModal" hidden role="dialog" aria-modal="true" aria-labelledby="listPickerTitle">
+        <div class="bottom-sheet">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div>
+              <span class="component-chip">ListPicker • منتقي القائمة</span>
+              <h3 id="listPickerTitle">اختر المعلم السياحي</h3>
+            </div>
+            <button type="button" id="closeListPickerBtn" class="close-btn" aria-label="إغلاق">✕</button>
+          </div>
+
+          <div class="picker-search-wrap">
+            <input
+              type="search"
+              id="pickerSearchInput"
+              class="picker-search"
+              placeholder="ابحث باسم المدينة أو المعلم (مثال: العلا، أبها، الدرعية)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <ul class="picker-options-list" id="pickerOptionsList">
+            <!-- يتم ملؤها ديناميكياً -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- نافذة هيكلة التطبيق (توضح الترابط المنطقي للشاشات) -->
+      <div class="modal-backdrop" id="architectureModal" hidden role="dialog" aria-modal="true" aria-labelledby="archModalTitle">
+        <div class="bottom-sheet">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div>
+              <span class="component-chip">توثيق المشروع</span>
+              <h3 id="archModalTitle">هيكلة شاشات التطبيق والمنطق البرمجي</h3>
+            </div>
+            <button type="button" id="closeArchModalBtn" class="close-btn" aria-label="إغلاق">✕</button>
+          </div>
+          <div class="arch-content">
+            <div class="arch-step">
+              <strong>1. الشاشة الرئيسة (Screen1)</strong>
+              <p>تحتوي على أداة منتقي القائمة (ListPicker) لاستعراض المدن والمعالم، وزر الانتقال إلى شاشة المعلومات والنصائح.</p>
+            </div>
+            <div class="arch-step">
+              <strong>2. المتغير العام والجمل الشرطية (If-then)</strong>
+              <p>عند اختيار أي عنصر، يُخزَّن المعرّف في المتغير العام <code>selectedLandmarkId</code>، وتتحقق الجملة الشرطية لفتح شاشة المعلم المطابقة وتمرير صورته ووصفه.</p>
+            </div>
+            <div class="arch-step">
+              <strong>3. شاشة المعلومات والنصائح (Tips Screen)</strong>
+              <p>تضم إرشادات الطقس، المواصلات، الآداب المحلية، أرقام الطوارئ، وقائمة خطة الرحلة المحفوظة محلياً.</p>
+            </div>
+            <div class="arch-live-state">
+              <span>حالة المتغير الحالي <code>selectedLandmarkId</code>:</span>
+              <code id="archCurrentVar">none</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
